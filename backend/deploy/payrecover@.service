@@ -1,0 +1,25 @@
+[Unit]
+Description=PayRecover %i
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=payrecover
+Group=payrecover
+WorkingDirectory=/opt/payrecover/current/backend
+Environment=APP_ENV=production
+EnvironmentFile=/etc/payrecover/common.env
+EnvironmentFile=/etc/payrecover/%i.env
+ExecStart=/opt/payrecover/current/backend/.venv/bin/python $SERVICE_ARGS
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=90
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+StateDirectory=payrecover
+
+[Install]
+WantedBy=multi-user.target

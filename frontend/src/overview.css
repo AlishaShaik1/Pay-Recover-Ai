@@ -1,0 +1,412 @@
+/* Workbench Overview · Radial Pulse Showcase & Receivables Summary */
+
+.ov-workspace {
+  display: grid;
+  gap: 1.35rem;
+}
+
+/* Section header row (matches clean editorial cadence) */
+.ov-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+}
+
+.ov-kicker {
+  display: block;
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #56796b;
+  margin-bottom: .25rem;
+}
+
+.ov-section-head h2 {
+  margin: 0;
+  font-size: clamp(1.22rem, 1.9vw, 1.48rem);
+  font-weight: 750;
+  letter-spacing: -.03em;
+  color: #123629;
+  line-height: 1.2;
+}
+
+.ov-section-head p {
+  margin: .22rem 0 0;
+  font-size: .88rem;
+  color: #587267;
+}
+
+.ov-spin {
+  animation: ov-rotate 1s linear infinite;
+}
+
+@keyframes ov-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 4-Card Radial Donut Ring Showcase */
+.ov-ring-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.ov-ring-card {
+  --ov-ring: #168269;
+  --ov-wash: #eef9f3;
+  --ov-border: #d4e6dc;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.2rem 1.15rem;
+  border: 1px solid var(--ov-border);
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, var(--ov-wash) 0%, #fff 48%);
+  box-shadow: 0 8px 24px #173f3308;
+  min-width: 0;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.ov-ring-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px #173f3312;
+  border-color: #a7cbb7;
+}
+
+.ov-ring-card[data-tone="violet"] {
+  --ov-ring: #7254c4;
+  --ov-wash: #f2eefc;
+  --ov-border: #ded7f1;
+}
+
+.ov-ring-card[data-tone="violet"]:hover {
+  border-color: #c1b3e7;
+}
+
+.ov-ring-card[data-tone="amber"] {
+  --ov-ring: #b87a1d;
+  --ov-wash: #fff6e6;
+  --ov-border: #eee0c3;
+}
+
+.ov-ring-card[data-tone="amber"]:hover {
+  border-color: #dfc38d;
+}
+
+.ov-ring-card[data-tone="rose"] {
+  --ov-ring: #b84a3e;
+  --ov-wash: #fdf0ee;
+  --ov-border: #efd3ce;
+}
+
+.ov-ring-card[data-tone="rose"]:hover {
+  border-color: #dfb0a8;
+}
+
+.ov-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+
+.ov-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #15392b;
+  min-width: 0;
+}
+
+.ov-card-title svg {
+  color: var(--ov-ring);
+  flex: none;
+}
+
+.ov-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: .26rem .62rem;
+  border-radius: 999px;
+  border: 1px solid #e2e8e5;
+  background: rgba(255, 255, 255, 0.85);
+  color: #466357;
+  font-size: .72rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* Circular SVG Progress Donut */
+.ov-donut {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  margin: .95rem auto .65rem;
+  flex: none;
+}
+
+.ov-donut svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 11;
+}
+
+.ov-donut-track {
+  stroke: #e9eeec;
+}
+
+.ov-donut-value {
+  stroke: var(--ov-ring);
+  stroke-linecap: round;
+  transition: stroke-dasharray .75s ease;
+  animation: ov-donut-draw .85s ease both;
+}
+
+@keyframes ov-donut-draw {
+  from { stroke-dasharray: 0 100; }
+}
+
+.ov-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ov-donut-center strong {
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -.05em;
+  line-height: 1;
+  color: var(--ov-ring);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-donut-center strong small {
+  font-size: .88rem;
+  font-weight: 700;
+  margin-left: 1px;
+  color: var(--ov-ring);
+}
+
+.ov-donut-center span {
+  margin-top: .2rem;
+  font-size: .68rem;
+  font-weight: 550;
+  color: #5b7469;
+}
+
+.ov-hero-metric {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.ov-hero-metric small {
+  display: block;
+  font-size: .78rem;
+  color: #5e776c;
+  margin-bottom: .2rem;
+}
+
+.ov-hero-metric strong {
+  display: block;
+  font-size: clamp(1.32rem, 2vw, 1.56rem);
+  font-weight: 750;
+  letter-spacing: -.035em;
+  color: #103226;
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-card-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1rem;
+  margin: 0 0 .55rem;
+  padding-top: .95rem;
+  border-top: 1px solid #e6eee9;
+}
+
+.ov-card-breakdown dt {
+  font-size: .73rem;
+  color: #5c756a;
+  margin-bottom: .18rem;
+}
+
+.ov-card-breakdown dd {
+  margin: 0;
+  font-size: .88rem;
+  font-weight: 700;
+  color: #14372a;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ov-card-note {
+  margin: 0 0 1rem;
+  font-size: .74rem;
+  color: #60796d;
+}
+
+.supplier-page button.ov-card-cta {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.65rem;
+  padding: .62rem 1rem;
+  border: 1px solid #145b43;
+  border-radius: .75rem;
+  background: #145b43;
+  color: #fff;
+  font-size: .86rem;
+  font-weight: 650;
+}
+
+.supplier-page button.ov-card-cta:hover:not(:disabled) {
+  background: #104935;
+  border-color: #104935;
+  box-shadow: 0 6px 16px #145b4328;
+}
+
+/* 4-Card Soft-Tinted Receivables Summary Strip */
+.ov-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .95rem;
+}
+
+.dashboard-shell .content .ov-summary-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-content: start;
+  gap: .28rem;
+  width: 100%;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid #dce7e0;
+  border-radius: 1.15rem;
+  background: #fff;
+  box-shadow: 0 4px 16px #183e2a07;
+  text-align: left;
+  color: #14372a;
+  font-weight: 400;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.dashboard-shell .content button.ov-summary-card:hover {
+  border-color: #9ec5b1;
+  box-shadow: 0 8px 20px #183e2a0e;
+  transform: translateY(-1px);
+  filter: none;
+}
+
+.dashboard-shell .content .ov-summary-card.is-mint {
+  background: linear-gradient(155deg, #ecf8f1, #f7fcf9 75%);
+  border-color: #bddbcc;
+}
+
+.ov-sum-icon {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: .7rem;
+  background: #e2f2e9;
+  color: #17634c;
+  margin-bottom: .55rem;
+}
+
+.ov-sum-icon.is-amber {
+  background: #fff1d9;
+  color: #a06417;
+}
+
+.ov-sum-icon.is-rose {
+  background: #fdebe8;
+  color: #aa3e36;
+}
+
+.ov-sum-label {
+  font-size: .84rem;
+  font-weight: 650;
+  color: #1d4435;
+}
+
+.ov-sum-value {
+  font-size: clamp(1.3rem, 1.9vw, 1.68rem);
+  font-weight: 750;
+  letter-spacing: -.035em;
+  color: #0e3124;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ov-sum-caption {
+  font-size: .76rem;
+  color: #60796d;
+  margin-top: .1rem;
+}
+
+/* Refresh button matching crisp white pill in reference */
+.supplier-page button.ov-refresh-btn {
+  min-height: 2.35rem;
+  padding: .45rem .95rem;
+  border: 1px solid #d1e2d8;
+  border-radius: .7rem;
+  background: #fff;
+  color: #164433;
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+.supplier-page button.ov-refresh-btn:hover:not(:disabled) {
+  background: #eff7f2;
+  border-color: #9dc5b0;
+  box-shadow: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1240px) {
+  .ov-ring-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .ov-ring-grid,
+  .ov-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ov-ring-card {
+    padding: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-donut-value,
+  .ov-spin {
+    animation: none;
+    transition: none;
+  }
+  .ov-ring-card,
+  .dashboard-shell .content .ov-summary-card {
+    transition: none;
+  }
+  .ov-ring-card:hover,
+  .dashboard-shell .content button.ov-summary-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "include": ["app", "alembic", "tests", "tools"],
+  "exclude": [".venv", ".uv-cache", ".local"],
+  "extraPaths": [".", "tests"],
+  "pythonVersion": "3.11"
+}

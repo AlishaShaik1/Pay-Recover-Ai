@@ -1,0 +1,68 @@
+.invoice-register-list {
+  display: grid;
+  gap: .65rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.invoice-register-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(170px, .85fr);
+  gap: 1rem;
+  align-items: center;
+  padding: .95rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.invoice-register-row:hover, .invoice-register-row[data-selected="true"] {
+  border-color: #9fc8b3;
+  background: #f7fbf8;
+}
+.invoice-record-heading, .invoice-portal-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  min-width: 0;
+}
+.invoice-record-heading h3, .invoice-portal-panel h3 { margin: 0 0 .2rem; font-size: 1rem; overflow-wrap: anywhere; }
+.invoice-record-heading p, .invoice-portal-panel p { margin: 0 0 .4rem; font-size: .82rem; overflow-wrap: anywhere; }
+.invoice-register-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem .9rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.invoice-register-facts dt { color: #506b5d; font-size: .73rem; }
+.invoice-register-facts dd { margin: .15rem 0 0; font-weight: 650; overflow-wrap: anywhere; }
+.invoice-register-facts small { display: block; }
+.invoice-register-actions, .invoice-workflow-actions { display: grid; justify-items: end; gap: .35rem; }
+.invoice-workflow-actions .error { max-width: 26ch; overflow-wrap: anywhere; }
+.invoice-portal-panel {
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #bcd9c9;
+  border-radius: 12px;
+  background: #eef7f2;
+}
+.invoice-portal-panel > div:nth-child(2) { flex: 1 1 220px; }
+.invoice-portal-panel p:last-child { margin-bottom: 0; }
+@media (max-width: 1000px) {
+  .invoice-register-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .invoice-register-actions {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem;
+    padding-top: .65rem;
+    border-top: 1px solid var(--line);
+  }
+  .invoice-workflow-actions { justify-items: start; }
+}
+@media (max-width: 570px) {
+  .invoice-register-row { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+}

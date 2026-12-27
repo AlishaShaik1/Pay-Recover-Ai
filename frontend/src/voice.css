@@ -1,0 +1,15 @@
+.voice-call-status { margin: 0; }
+.dashboard-shell .content .card > .actions > button[aria-pressed="true"] { border-color: #17634c; box-shadow: 0 0 0 2px #17634c26, 0 4px 12px #17634c1c; }
+.voice-consent { display: flex; align-items: start; max-width: 44rem; line-height: 1.55; }
+.voice-consent input { width: auto; margin-top: .26rem; flex: none; }
+.voice-transcript { display: grid; gap: .55rem; margin: .8rem 0; padding: 0; list-style: none; }
+.voice-transcript li { padding: .65rem .85rem; border: 1px solid #dce7e0; background: #f7faf8; border-radius: .65rem; overflow-wrap: anywhere; }
+.voice-transcript li.assistant { background: #eaf4ee; }
+.voice-transcript p { margin: .25rem 0 0; white-space: pre-wrap; }
+.voice-summary { padding: .85rem; margin: .8rem 0; border: 1px solid #dce7e0; border-radius: .7rem; }
+.voice-summary p { margin-bottom: .45rem; }
+.voice-call { border: 1px solid #dce7e0; border-radius: .75rem; }
+.voice-call > summary { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: .8rem 1rem; cursor: pointer; }
+.voice-call > summary strong { margin-right: auto; }
+.voice-call[open] > summary { background: #eaf4ee; border-radius: .75rem .75rem 0 0; }
+.voice-call-body { padding: .85rem 1rem; min-width: 0; overflow-wrap: anywhere; }

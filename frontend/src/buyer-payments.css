@@ -1,0 +1,424 @@
+/* Buyer Portal Payment Requests – matches BuyerDisputes & BuyerDocuments */
+
+.bp-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  padding: 1.1rem 1.15rem;
+  align-items: start;
+}
+
+.bp-col {
+  display: grid;
+  gap: .95rem;
+  min-width: 0;
+}
+
+.bp-msg-box {
+  margin: 0;
+  padding: .82rem .98rem;
+  border: 1px solid #d4e4da;
+  border-radius: .78rem;
+  background: #f4faf6;
+  color: #143629;
+  font-size: .88rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Inline progress meter in queue rows */
+.bp-progress-col {
+  min-width: 0;
+  display: grid;
+  gap: .32rem;
+}
+
+.bp-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: .74rem;
+  font-weight: 600;
+  color: #466658;
+}
+
+.bp-progress-track {
+  height: .42rem;
+  border-radius: 999px;
+  background: #e3ede7;
+  overflow: hidden;
+}
+
+.bp-progress-track > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #17634c, #2f9974);
+  transition: width .35s ease;
+}
+
+/* Promise banner */
+.bp-promise-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem .9rem;
+  padding: .82rem .95rem;
+  border: 1px solid #c2e0ce;
+  border-left: 4px solid #17634c;
+  border-radius: .78rem;
+  background: #eef8f2;
+  color: #123c2c;
+}
+
+.bp-promise-banner strong {
+  display: block;
+  font-size: .86rem;
+  color: #113a2b;
+}
+
+.bp-promise-banner small {
+  display: block;
+  font-size: .78rem;
+  color: #365f4d;
+  margin-top: .1rem;
+}
+
+/* UPI payment card */
+.bp-upi-card {
+  border: 1px solid #b8dbc7;
+  border-radius: .9rem;
+  padding: 1rem 1.05rem;
+  background: linear-gradient(145deg, #eef9f3 0%, #f8fcf9 70%, #ffffff 100%);
+  display: grid;
+  gap: .72rem;
+}
+
+.bp-upi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+
+.bp-upi-head-left {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-width: 0;
+}
+
+.bp-upi-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: .72rem;
+  display: grid;
+  place-items: center;
+  background: #17634c;
+  color: #fff;
+  flex: none;
+}
+
+.bp-upi-head strong {
+  display: block;
+  font-size: .95rem;
+  color: #11392a;
+}
+
+.bp-upi-head small {
+  display: block;
+  font-size: .75rem;
+  color: #466a5b;
+}
+
+.bp-upi-id-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .65rem;
+  border: 1px solid #cfe3d7;
+  border-radius: .65rem;
+  background: #fff;
+}
+
+.bp-upi-id-row code {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .84rem;
+  font-weight: 700;
+  color: #123e2e;
+  overflow-wrap: anywhere;
+}
+
+.buyer-shell button.bp-copy-btn {
+  min-height: 1.95rem;
+  padding: .25rem .6rem;
+  border-radius: .5rem;
+  font-size: .75rem;
+  font-weight: 650;
+  border: 1px solid #c6ddd0;
+  background: #f2f8f4;
+  color: #175c43;
+}
+
+.buyer-shell button.bp-copy-btn:hover {
+  background: #e1f0e7;
+  box-shadow: none;
+  filter: none;
+}
+
+.bp-upi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: 100%;
+  min-height: 2.6rem;
+  padding: .55rem 1rem;
+  border-radius: .68rem;
+  background: #17634c;
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+
+.bp-upi-btn:hover {
+  background: #13523f;
+  box-shadow: 0 6px 16px #17634c26;
+}
+
+.bp-upi-note {
+  margin: 0;
+  font-size: .75rem;
+  color: #4f6f61;
+  line-height: 1.45;
+}
+
+/* Action bar */
+.bp-action-stack {
+  display: grid;
+  gap: .85rem;
+}
+
+.bp-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.buyer-shell .bp-action-bar button {
+  min-height: 2.35rem;
+  padding: .42rem .85rem;
+  font-size: .83rem;
+  border-radius: .62rem;
+}
+
+/* Promise form */
+.bp-promise-card {
+  border: 1px solid #cce0d5;
+  border-radius: .85rem;
+  background: #f7fbf8;
+  padding: .95rem 1rem;
+  display: grid;
+  gap: .75rem;
+}
+
+.bp-promise-card label {
+  margin: 0;
+  font-size: .8rem;
+}
+
+/* Segmented receipt/document upload card */
+.bp-upload-card {
+  border: 1px solid #d5e4db;
+  border-radius: .9rem;
+  background: #f9fbfa;
+  padding: .95rem 1rem;
+  display: grid;
+  gap: .8rem;
+}
+
+.bp-upload-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.bp-upload-head strong {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .88rem;
+  color: #13392b;
+}
+
+.bp-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .25rem;
+  padding: .24rem;
+  border: 1px solid #d7e6dd;
+  border-radius: .65rem;
+  background: #eef5f1;
+}
+
+.buyer-shell .bp-mode-switch > button {
+  min-height: 2rem;
+  padding: .28rem .6rem;
+  border: 1px solid transparent;
+  border-radius: .48rem;
+  background: transparent;
+  color: #355a4b;
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.buyer-shell .bp-mode-switch > button[aria-pressed="true"] {
+  background: #17634c;
+  border-color: #17634c;
+  color: #fff;
+  box-shadow: 0 2px 8px #17634c1f;
+}
+
+.bp-dropzone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: .28rem;
+  padding: .95rem .85rem;
+  border: 1.5px dashed #b4d1c2;
+  border-radius: .75rem;
+  background: #fff;
+  color: #355c4c;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+  margin: 0 !important;
+}
+
+.bp-dropzone:hover {
+  border-color: #17634c;
+  background: #f2faf5;
+}
+
+.bp-dropzone.has-file {
+  border-style: solid;
+  border-color: #17634c;
+  background: #eef8f2;
+}
+
+.bp-dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.bp-dropzone strong {
+  font-size: .83rem;
+  color: #143d2d;
+  overflow-wrap: anywhere;
+}
+
+.bp-dropzone small {
+  font-size: .73rem;
+  color: #547164;
+}
+
+.bp-upload-card label:not(.bp-dropzone) {
+  margin: 0;
+  font-size: .8rem;
+}
+
+/* Buyer timeline */
+.bp-timeline {
+  list-style: none;
+  padding: 0 0 0 .45rem;
+  margin: 0;
+}
+
+.bp-timeline li {
+  position: relative;
+  padding: 0 0 .82rem 1.15rem;
+  border-left: 1.5px solid #d4e4da;
+  display: grid;
+  gap: .12rem;
+  font-size: .82rem;
+}
+
+.bp-timeline li:last-child { padding-bottom: 0; }
+
+.bp-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b0c4b8;
+  outline: 3px solid #fff;
+}
+
+.bp-timeline li.is-done::before {
+  background: #17634c;
+}
+
+.bp-timeline strong { color: #13392b; font-size: .83rem; }
+.bp-timeline span { color: #516d60; font-size: .77rem; }
+
+/* Shared file card details */
+.bp-file-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: .45rem .65rem;
+  margin: .2rem 0 0;
+  padding: .55rem .7rem;
+  border-radius: .6rem;
+  background: #fff;
+  border: 1px solid #e1ece5;
+}
+
+.bp-file-kv dt { font-size: .69rem; color: #5c7669; font-weight: 650; }
+.bp-file-kv dd { margin: .08rem 0 0; font-size: .78rem; color: #123729; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Compact actions layout when used inside BuyerInvoiceCards modal */
+.buyer-payment-sheet .bp-action-stack {
+  margin-top: .95rem;
+}
+
+.bp-row-summary {
+  display: grid;
+  grid-template-columns: auto minmax(11rem, 1.25fr) minmax(8.5rem, 1fr) auto auto;
+  align-items: center;
+  gap: .75rem 1.05rem;
+  padding: .98rem 1.3rem;
+  cursor: pointer;
+  transition: background .14s ease;
+}
+
+.bp-row-summary:hover { background: #f5faf7; }
+
+.bp-orb.is-violet { background: #f0ecfc; border-color: #d9cef4; color: #5f42ad; }
+
+@media (max-width: 1120px) {
+  .bp-workspace { grid-template-columns: minmax(0, 1fr); }
+  .bp-row-summary { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .bp-progress-col { grid-column: 2 / -1; order: 3; }
+}
+
+@media (max-width: 680px) {
+  .bp-row-summary { grid-template-columns: auto minmax(0, 1fr); padding: .85rem 1rem; }
+  .bp-progress-col { grid-column: 1 / -1; }
+  .bp-workspace { padding: .85rem .9rem; }
+}

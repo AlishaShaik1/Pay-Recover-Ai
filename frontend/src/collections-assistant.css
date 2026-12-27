@@ -1,0 +1,72 @@
+.collections-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem .9rem;
+  margin: 0 0 .9rem;
+  min-height: 2.65rem;
+}
+.collections-section-bar h2 { margin: 0; }
+.collections-section-bar button { font-size: .85rem; }
+.collections-assistant .message-record-body {
+  display: grid;
+  gap: .9rem;
+  background: #f6faf7;
+  border-radius: 0 0 .68rem .68rem;
+}
+.collections-assistant .message-record-body > button { justify-self: start; max-width: 100%; }
+.collections-assistant .message-record-body > p { margin: 0; }
+.collections-message-block h4 { margin: 0 0 .35rem; font-size: .85rem; color: #244636; }
+.collections-message-block .request-message { margin: 0; background: white; color: #244636; }
+.collections-message-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem 1.25rem;
+  margin: 0;
+  padding: .8rem 0 .1rem;
+  border-top: 1px solid #dce7e0;
+}
+.collections-message-references { margin: 0; font-size: .82rem; }
+.collections-message-references summary { cursor: pointer; color: #365447; font-weight: 600; }
+.collections-message-references .collections-message-meta { margin-top: .55rem; }
+
+.collections-approval-dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: min(88dvh, 54rem);
+  overflow: auto;
+  margin: auto;
+  border-top: 5px solid #22765b;
+  box-shadow: 0 24px 90px #102c2460;
+}
+.collections-approval-dialog::backdrop {
+  background: #10271f77;
+  backdrop-filter: blur(6px);
+}
+.collections-approval-dialog .request-message {
+  padding: .85rem 1rem;
+  margin-block: 1rem;
+  background: #eef6f1;
+  border-radius: .6rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.collections-approval-dialog fieldset {margin-block: .75rem;}
+@media (prefers-reduced-motion: no-preference) {
+  .collections-approval-dialog[open] {animation: collections-approval-enter .2s ease-out;}
+  @keyframes collections-approval-enter {
+    from {opacity: 0; transform: translateY(.6rem);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+}
+
+.collections-extension-warning {
+  background: #fff1f1;
+  border: 1px solid #e0a6a6;
+  border-left: 4px solid #b42318;
+  border-radius: .6rem;
+  color: #8f1c13;
+  font-weight: 650;
+  padding: .8rem 1rem;
+  margin-block: .75rem;
+}

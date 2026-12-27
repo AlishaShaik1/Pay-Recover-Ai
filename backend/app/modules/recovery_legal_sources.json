@@ -1,0 +1,101 @@
+[
+  {
+    "id": "act-s2",
+    "title": "MSMED Act, 2006",
+    "version": "Act 27 of 2006 · section 2(b), 2(n)",
+    "effective_from": "2006-10-02",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/19412/1/msme_act_2006.pdf",
+    "summary": "The definitions of appointed day, acceptance, deemed acceptance and supplier matter. A timely written objection can affect the acceptance date. Verify supplier status and the supply or service record before applying payment timing.",
+    "retrieved_at": "2026-12-09T18:24:19Z",
+    "sha256": "310b3037913d62c8a576803e283694dac3c935c10e55d84edb1f382f3da51c50",
+    "hash_scope": "curated passage"
+  },
+  {
+    "id": "act-s15",
+    "title": "MSMED Act, 2006",
+    "version": "Act 27 of 2006 · section 15",
+    "effective_from": "2006-10-02",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/19412/1/msme_act_2006.pdf#page=9",
+    "summary": "For covered suppliers, the Act uses the written agreed payment date, subject to a 45-day maximum from acceptance or deemed acceptance. Without a written agreement, payment is due before the appointed day.",
+    "retrieved_at": "2026-12-09T18:24:19Z",
+    "sha256": "0de1e924383af63005e03554833d3695186efcc06b34486fc4e1416c6584e035",
+    "hash_scope": "curated passage"
+  },
+  {
+    "id": "act-s16",
+    "title": "MSMED Act, 2006",
+    "version": "Act 27 of 2006 · sections 16–17",
+    "effective_from": "2006-10-02",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/19412/1/msme_act_2006.pdf#page=9",
+    "summary": "For qualifying delayed payment, the Act refers to compound interest with monthly rests at three times the notified RBI Bank Rate. Verify the applicable dates, rate history and principal before estimating interest.",
+    "retrieved_at": "2026-12-09T18:24:19Z",
+    "sha256": "1499261d73bc424625b0f3a808868ba6d4571e4cf619e9153d144b5fb5829f42",
+    "hash_scope": "curated passage"
+  },
+  {
+    "id": "act-s18",
+    "title": "MSMED Act, 2006",
+    "version": "Act 27 of 2006 · section 18",
+    "effective_from": "2006-10-02",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/19412/1/msme_act_2006.pdf#page=9",
+    "summary": "A party may refer a qualifying amount-due dispute to the Micro and Small Enterprises Facilitation Council. Confirm forum and jurisdiction before taking a filing decision.",
+    "retrieved_at": "2026-12-09T18:24:19Z",
+    "sha256": "aee2d59a2ba3f34ba26cf0b2d9f29733104d125474825135bb0b6f1c63095159",
+    "hash_scope": "curated passage"
+  },
+  {
+    "id": "udyam",
+    "title": "Udyam registration framework",
+    "version": "Gazette S.O. 2119(E) · 26 June 2020",
+    "effective_from": "2020-07-01",
+    "url": "https://www.msme.gov.in/static/uploads/2025/06/b9b7d7adb50c3c02da56f95bd0936098.pdf#page=7",
+    "summary": "Udyam registration and the notified micro, small and medium classifications apply by effective period. Review the registration certificate, enterprise classification and timing against the underlying contract and supplies.",
+    "retrieved_at": "2026-12-09T18:24:19Z",
+    "sha256": "5b69f73ca3a7c35fd90db8c615872407b7a44ebc3b33fc26e80ac2d36cf49f55",
+    "hash_scope": "curated passage"
+  },
+  {
+    "id": "classification",
+    "title": "MSME classification amendment",
+    "version": "Gazette S.O. 1364(E) · 21 March 2025",
+    "effective_from": "2025-04-01",
+    "url": "https://msmedi-chennai.gov.in/GARMS_Admin/basictools/images/MSME%20GazetteNotification-S.O-no-1364-E-dated-21.03.2025-Revised-Definition.pdf#page=2",
+    "summary": "Updated investment and turnover classification limits apply from 1 April 2025. A present-day classification alone does not establish classification at an earlier transaction date.",
+    "retrieved_at": "2026-12-09T18:24:19Z",
+    "sha256": "a3228bd5d70e19803de7202632ab59260700d43394c3e60a4b608552acae8d63",
+    "hash_scope": "curated passage"
+  },
+  {
+    "id": "registration-timing",
+    "title": "Supreme Court discussion of supplier registration timing",
+    "version": "Judgment · 10 January 2025 · discussion of Silpi Industries",
+    "effective_from": "2025-01-10",
+    "url": "https://api.sci.gov.in/supremecourt/2022/24558/24558_2022_12_1501_58501_Judgement_10-Jan-2025.pdf#page=37",
+    "summary": "Registration obtained after contracting raises prospective application and supplier-status questions. Review the contract, registration and individual supply dates before relying on Chapter V.",
+    "retrieved_at": "2026-12-09T18:24:19Z",
+    "sha256": "468e1413c02db43a4e7dcc0650dcd8683570bfccfff0d3f2a5499fa319110f38",
+    "hash_scope": "curated passage"
+  },
+  {
+    "id": "odr",
+    "title": "Ministry of MSME ODR scheme guidelines",
+    "version": "Published scheme guidelines · sections 11–12",
+    "effective_from": null,
+    "url": "https://odr.msme.gov.in/assets/pdf/MSE_Scheme_on_ODR_for_Delayed_Payment_Guidelines.pdf#page=13",
+    "summary": "The MSME ODR scheme describes pre-MSEFC options and the MSEFC stage for eligible delayed payment applications. Prepare records for human review and verify the current submission procedure and eligibility.",
+    "retrieved_at": "2026-12-09T18:24:19Z",
+    "sha256": "25353e3863346a5198bd96f840b39d6a789d01096a3ff603c310760b58e4b97b",
+    "hash_scope": "curated passage"
+  },
+  {
+    "id": "rbi",
+    "title": "Reserve Bank of India MSME lending directions",
+    "version": "RBI master direction · paragraph 5.6",
+    "effective_from": null,
+    "url": "https://www.rbi.org.in/scripts/notificationuser.aspx/upload/notification/docs/NotificationUser.aspx?Id=11060",
+    "summary": "RBI guidance discusses delayed payments under the MSMED Act. Retrieve historical notified Bank Rate values separately for the exact claim period; the policy repo rate is a different series.",
+    "retrieved_at": "2026-12-09T18:24:19Z",
+    "sha256": "fb85f491cec17f875ec64c45bd6aa2f59eb18304524b019eed02cd711e44091d",
+    "hash_scope": "curated passage"
+  }
+]

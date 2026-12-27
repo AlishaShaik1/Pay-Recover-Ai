@@ -1,0 +1,553 @@
+/* Flashy real-time new-invoice alert dialog & banner for Buyer Portal */
+
+.bia-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-bottom: 1.1rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid #8fd1b5;
+  border-left: 5px solid #17634c;
+  border-radius: 1rem;
+  background: linear-gradient(110deg, #e5f9ef 0%, #f4fcf7 55%, #e8f7f0 100%);
+  box-shadow: 0 8px 26px #17634c1c, 0 0 0 2px #29a37722;
+  color: #103d2c;
+  animation: bia-enter .28s ease-out;
+}
+
+.bia-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .62) 50%, transparent 65%);
+  background-size: 220% 100%;
+  animation: bia-shimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.bia-banner-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: .78rem;
+  background: #17634c;
+  color: #fff;
+  flex: none;
+  box-shadow: 0 0 0 0 rgba(23, 99, 76, .45);
+  animation: bia-pulse 2s ease-out infinite;
+}
+
+.bia-banner-copy {
+  position: relative;
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.bia-banner-copy strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  font-size: .95rem;
+  color: #0e3828;
+}
+
+.bia-banner-copy p {
+  margin: .18rem 0 0;
+  font-size: .83rem;
+  color: #2f5b49;
+}
+
+.bia-new-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .12rem .48rem;
+  border-radius: 999px;
+  background: #17634c;
+  color: #fff;
+  font-size: .67rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.buyer-shell button.bia-cta {
+  position: relative;
+  margin-inline-start: auto;
+  min-height: 2.45rem;
+  padding: .48rem 1rem;
+  border-radius: .7rem;
+  background: #17634c;
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px #17634c2e;
+}
+
+.buyer-shell button.bia-cta:hover {
+  background: #124f3c;
+  box-shadow: 0 8px 20px #17634c3a;
+}
+
+/* Buyer Portal flash alert modal (New activity & New invoice) */
+
+.bia-modal {
+  width: min(32.5rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: #102a20;
+  overflow: visible;
+  outline: none;
+  box-shadow: 0 28px 80px -12px rgba(10, 38, 28, .32), 0 8px 24px rgba(10, 38, 28, .12);
+  animation: bia-modal-in .22s cubic-bezier(.16, 1, .3, 1);
+}
+
+.bia-modal::backdrop {
+  background: rgba(11, 32, 24, .5);
+  backdrop-filter: blur(7px);
+  animation: bia-backdrop-in .18s ease-out;
+}
+
+.bia-modal-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  border: 1px solid #d2e3d9;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.bia-modal-accent {
+  height: 4px;
+  flex: none;
+  background: linear-gradient(90deg, #103a30 0%, #17634c 52%, #2f9974 100%);
+}
+
+.bia-modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: .95rem;
+  padding: 1.3rem 1.35rem 1.05rem;
+  background: linear-gradient(180deg, #f4faf6 0%, #ffffff 100%);
+  border-bottom: 1px solid #e7f0ea;
+}
+
+.bia-modal-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  border-radius: 13px;
+  border: 1px solid #c3e1d1;
+  background: #e4f4eb;
+  color: #155c46;
+  box-shadow: 0 4px 12px rgba(23, 99, 76, .1);
+}
+
+.bia-modal-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bia-modal-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: .32rem;
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #1f6b52;
+}
+
+.bia-count-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .12rem .48rem;
+  border-radius: 999px;
+  background: #17634c;
+  color: #fff;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+.bia-modal-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: -.022em;
+  color: #0e2e22;
+}
+
+.bia-modal-head p {
+  margin: .26rem 0 0;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: #4c645a;
+}
+
+.bia-modal button.bia-modal-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+  margin: -.15rem -.2rem 0 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #5a7267;
+  box-shadow: none;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.bia-modal button.bia-modal-close:hover {
+  background: #e9f3ed;
+  border-color: #d2e3d9;
+  color: #12382a;
+  filter: none;
+}
+
+.bia-modal-body {
+  padding: 1.1rem 1.35rem;
+  overflow-y: auto;
+  max-height: min(46vh, 22rem);
+}
+
+.bia-card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #d7e5dc;
+  border-radius: 14px;
+  background: #f8fcf9;
+  overflow: hidden;
+}
+
+.bia-item-row {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .95rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.bia-item-row + .bia-item-row {
+  border-top: 1px solid #e1ece5;
+}
+
+.bia-item-orb {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.4rem;
+  height: 2.4rem;
+  border-radius: 11px;
+  background: #e6f4ec;
+  color: #17634c;
+  border: 1px solid #cae2d5;
+}
+
+.bia-item-orb[data-kind="payments"] {
+  background: #eaf2ff;
+  border-color: #c9dcfa;
+  color: #1e5aa3;
+}
+
+.bia-item-orb[data-kind="messages"] {
+  background: #f2edff;
+  border-color: #dcd0fb;
+  color: #5c3fb5;
+}
+
+.bia-item-orb[data-kind="documents"] {
+  background: #fff4e3;
+  border-color: #f3dbb4;
+  color: #9a5b12;
+}
+
+.bia-item-orb[data-kind="invoices"] {
+  background: #e6f5ed;
+  border-color: #c3e1d1;
+  color: #17634c;
+}
+
+.bia-item-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: .22rem;
+}
+
+.bia-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+
+.bia-item-top strong {
+  font-size: .94rem;
+  font-weight: 700;
+  color: #102e23;
+  letter-spacing: -.01em;
+}
+
+.bia-ref-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  border: 1px solid #cfe0d6;
+  background: #fff;
+  color: #1f4f3c;
+  font-size: .73rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bia-item-sub {
+  font-size: .81rem;
+  line-height: 1.4;
+  color: #526a60;
+}
+
+.bia-inv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  background: #fff1d6;
+  border: 1px solid #f2d49a;
+  color: #875011;
+  font-size: .71rem;
+  font-weight: 700;
+}
+
+.bia-amount {
+  flex: none;
+  text-align: right;
+  display: grid;
+  gap: .1rem;
+}
+
+.bia-amount strong {
+  font-size: .96rem;
+  color: #114b37;
+  font-variant-numeric: tabular-nums;
+}
+
+.bia-amount span {
+  font-size: .72rem;
+  color: #5a7267;
+}
+
+/* Multi-section layout when updates span multiple tabs */
+.bia-section-stack {
+  display: grid;
+  gap: .75rem;
+}
+
+.bia-section-card {
+  border: 1px solid #d7e5dc;
+  border-radius: 14px;
+  background: #f8fcf9;
+  overflow: hidden;
+}
+
+.bia-section-head {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .78rem .95rem;
+  background: #fff;
+  border-bottom: 1px solid #e4efe8;
+}
+
+.bia-section-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+}
+
+.bia-section-meta strong {
+  font-size: .9rem;
+  color: #102e23;
+}
+
+.bia-section-meta span {
+  font-size: .75rem;
+  color: #597066;
+}
+
+.bia-section-items {
+  margin: 0;
+  padding: .35rem .95rem;
+  list-style: none;
+}
+
+.bia-section-items li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .75rem;
+  padding: .48rem 0;
+  font-size: .84rem;
+  color: #2c4a3e;
+}
+
+.bia-section-items li + li {
+  border-top: 1px solid #e6efe9;
+}
+
+.bia-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem .9rem;
+  padding: .92rem 1.35rem 1.15rem;
+  border-top: 1px solid #e7f0ea;
+  background: #fbfdfc;
+}
+
+.bia-modal-hint {
+  font-size: .78rem;
+  color: #5a7267;
+}
+
+.bia-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .55rem;
+  margin-inline-start: auto;
+}
+
+.bia-modal button.bia-btn-primary,
+.bia-modal button.bia-btn-quiet,
+.bia-modal button.bia-btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  min-height: 2.45rem;
+  padding: .5rem 1rem;
+  border-radius: 10px;
+  font-size: .86rem;
+  font-weight: 650;
+  line-height: 1.2;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+
+.bia-modal button.bia-btn-primary {
+  background: #17634c;
+  border: 1px solid #155843;
+  color: #fff;
+  box-shadow: 0 6px 16px -4px rgba(23, 99, 76, .38);
+}
+
+.bia-modal button.bia-btn-primary:hover {
+  background: #124f3c;
+  box-shadow: 0 8px 20px -4px rgba(23, 99, 76, .45);
+  filter: none;
+}
+
+.bia-modal button.bia-btn-quiet {
+  background: #fff;
+  border: 1px solid #cfe0d6;
+  color: #2f4f42;
+}
+
+.bia-modal button.bia-btn-quiet:hover {
+  background: #f1f7f3;
+  border-color: #b7d2c2;
+  color: #102e23;
+  filter: none;
+}
+
+.bia-modal button.bia-btn-soft {
+  min-height: 2rem;
+  padding: .34rem .72rem;
+  font-size: .79rem;
+  border-radius: 8px;
+  background: #e8f5ee;
+  border: 1px solid #c3e1d1;
+  color: #155843;
+}
+
+.bia-modal button.bia-btn-soft:hover {
+  background: #17634c;
+  border-color: #17634c;
+  color: #fff;
+  filter: none;
+}
+
+.bia-modal :focus-visible {
+  outline: 2px solid #17634c;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .bia-modal-head,
+  .bia-modal-body,
+  .bia-modal-foot { padding-inline: 1rem; }
+  .bia-item-row { flex-wrap: wrap; }
+  .bia-amount { width: 100%; text-align: left; padding-left: 3.25rem; }
+  .bia-modal-actions { width: 100%; }
+  .bia-modal-actions button { flex: 1 1 auto; }
+}
+
+@keyframes bia-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(23, 99, 76, .42); }
+  70% { box-shadow: 0 0 0 10px rgba(23, 99, 76, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(23, 99, 76, 0); }
+}
+
+@keyframes bia-shimmer {
+  0% { background-position: 180% 0; }
+  100% { background-position: -40% 0; }
+}
+
+@keyframes bia-enter {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bia-modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bia-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bia-banner,
+  .bia-banner::before,
+  .bia-banner-icon,
+  .bia-modal,
+  .bia-modal::backdrop {
+    animation: none;
+  }
+}

@@ -1,0 +1,105 @@
+.workbench-alert-dialog {
+  --alert-edge: #b23c47;
+  --alert-border: #ecd7db;
+  --alert-surface: #fff8f9;
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--alert-border);
+  border-top: 4px solid var(--alert-edge);
+  border-radius: 20px;
+  background: #fff;
+  color: #172b24;
+  box-shadow: 0 22px 72px #10282038;
+}
+.workbench-alert-dialog[data-tone="approval"] {
+  --alert-edge: #277a5c;
+  --alert-border: #cfe2d7;
+  --alert-surface: #f4faf6;
+}
+.workbench-alert-dialog::backdrop {
+  background: #122b2466;
+  backdrop-filter: blur(6px);
+}
+.workbench-alert-dialog > header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 1.4rem 1rem;
+}
+.workbench-alert-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.85rem;
+  height: 2.85rem;
+  border-radius: 13px;
+  color: #8f2534;
+  background: #fbe5e9;
+}
+.workbench-alert-dialog[data-tone="approval"] .workbench-alert-icon {background: #e1f1e7; color: #17614a;}
+.workbench-alert-dialog h2 {margin: 0;}
+.workbench-alert-dialog p {margin: .25rem 0 0; color: #50675d;}
+.workbench-alert-dialog ul {
+  max-height: min(43vh, 22rem);
+  overflow: auto;
+  margin: 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--alert-border);
+  border-radius: 12px;
+  background: var(--alert-surface);
+}
+.workbench-alert-dialog li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .85rem 1rem;
+  overflow-wrap: anywhere;
+}
+.workbench-alert-dialog li + li {border-top: 1px solid var(--alert-border);}
+.workbench-alert-dialog li span {display: block; margin-top: .2rem; font-size: .8rem; color: #5b6260;}
+.workbench-alert-dialog .due-alert-label {
+  display: inline-block;
+  padding: .16rem .5rem;
+  border-radius: 999px;
+  background: #f8dce1;
+  color: #8f2534;
+  font-size: .72rem;
+  font-weight: 700;
+}
+.overdue-alert-amount strong {color: #8f2534; font-variant-numeric: tabular-nums;}
+.workbench-alert-dialog > footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .55rem;
+  padding: 1rem 1.4rem 1.3rem;
+}
+.due-invoice-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7rem 1rem;
+  padding: .85rem 1rem;
+  border: 1px solid #e9bcc4;
+  border-radius: 14px;
+  background: #fff4f5;
+  color: #8f2534;
+}
+.due-invoice-notice p {margin: .15rem 0 0; color: #6b4a4f; font-size: .84rem;}
+.due-invoice-notice button.secondary {
+  margin-inline-start: auto;
+  border-color: #e9bcc4;
+  color: #8f2534;
+  background: #fff;
+}
+@media (min-width: 480px) {
+  .overdue-alert-amount {text-align: right;}
+}
+@media (max-width: 420px) {
+  .workbench-alert-dialog > header, .workbench-alert-dialog > footer {padding-inline: 1rem;}
+  .workbench-alert-dialog ul {margin-inline: 1rem;}
+}
